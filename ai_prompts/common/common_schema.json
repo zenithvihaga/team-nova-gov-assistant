@@ -132,6 +132,27 @@
       "type": "string",
       "minLength": 1,
       "description": "Short reminder in preferred_reply_language to verify latest fees, procedures, and office hours with the official office."
+    },
+
+    "error": {
+      "type": "object",
+      "nullable": true,
+      "description": "Optional error details when the request cannot be processed normally; null or omitted on success.",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Machine-readable error code (e.g., UNSUPPORTED_SERVICE, INVALID_INPUT, MODEL_ERROR)."
+        },
+        "message": {
+          "type": "string",
+          "description": "Safe, non-PII error message."
+        },
+        "retryable": {
+          "type": "boolean",
+          "description": "Whether the caller can safely retry the request."
+        }
+      },
+      "required": ["code", "message", "retryable"]
     }
   }
 }
