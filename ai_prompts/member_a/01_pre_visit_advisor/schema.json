@@ -1,0 +1,99 @@
+{
+  "description": "Gemini 2.5 Flash Structured Outputs compatible schema for F02 Service Router.",
+  "type": "object",
+  "required": [
+    "service_id",
+    "detected_language",
+    "preferred_reply_language",
+    "needs_clarification",
+    "clarifying_questions",
+    "voice_summary",
+    "confidence"
+  ],
+  "properties": {
+    "service_id": {
+      "type": "string",
+      "nullable": true,
+      "enum": [
+        "SVC-001",
+        "SVC-002",
+        "SVC-003",
+        "SVC-004",
+        "SVC-005",
+        "SVC-006",
+        "SVC-008",
+        "SVC-009",
+        "SVC-010",
+        "SVC-011",
+        "SVC-012",
+        "SVC-013",
+        "SVC-014",
+        "SVC-015",
+        "SVC-016",
+        "SVC-017",
+        "SVC-018",
+        "SVC-019",
+        "SVC-020",
+        "SVC-021",
+        "SVC-022",
+        "SVC-023",
+        "SVC-024",
+        "SVC-025",
+        "SVC-026",
+        "SVC-027",
+        "SVC-028",
+        "SVC-029",
+        "SVC-030",
+        "SVC-031",
+        "SVC-032",
+        "SVC-033",
+        "SVC-034",
+        "SVC-035",
+        "SVC-036",
+        "SVC-037",
+        "SVC-038"
+      ],
+      "description": "Matched service ID from the 37 confirmed services (SVC-007 is retired), or null when clarification is needed or out of scope."
+    },
+    "detected_language": {
+      "type": "string",
+      "enum": [
+        "si",
+        "ta",
+        "en",
+        "singlish",
+        "tanglish",
+        "unknown"
+      ],
+      "description": "Detected input language or transliterated script."
+    },
+    "preferred_reply_language": {
+      "type": "string",
+      "enum": [
+        "si",
+        "ta",
+        "en"
+      ],
+      "description": "Locked user reply language from device preferences."
+    },
+    "needs_clarification": {
+      "type": "boolean",
+      "description": "True when the query is ambiguous across services and requires user clarification."
+    },
+    "clarifying_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Short questions in preferred_reply_language when needs_clarification is true; empty otherwise."
+    },
+    "voice_summary": {
+      "type": "string",
+      "description": "1-2 warm spoken sentences in preferred_reply_language for F01 TTS playback, without raw PII or markdown."
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Routing confidence estimate between 0.0 and 1.0."
+    }
+  }
+}

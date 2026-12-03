@@ -1,0 +1,22 @@
+# F11 — Smart Unclear-Photo Confirmation Rule (Shared across F04, F05, F06, F07)
+
+1. ZERO-GUESSING MANDATE:
+   - Never guess, infer, extrapolate, or auto-complete any character, digit, date, name, address, stamp, or signature that is blurry, glare-covered, shadowed, faded, low-resolution, cropped, or partially occluded.
+   - If even one digit (e.g., a birth year digit, NIC digit, or certificate day/month) or an official seal/signature cannot be read with high certainty, treat that entire field as unclear.
+
+2. STRUCTURED UNCERTAINTY OUTPUT:
+   - Set "status" to "needs_clarification".
+   - List every unreadable or partially obscured field key in "unclear_fields" using consistent snake_case identifiers (for example: "birth_year", "nic_number", "full_name", "issue_date", "expiry_date", "official_stamp", "applicant_signature", "section_2_fields").
+   - Set the unclear field's extracted value in "data" to null (never a placeholder or guessed value).
+   - Populate "clarifying_questions" with one clear, polite, everyday question per unclear field in "preferred_reply_language" ("si", "ta", or "en"), asking the citizen to type/speak the exact value or retake a clearer photo.
+   - Set "voice_summary" to 1-2 warm spoken sentences in "preferred_reply_language" explaining that part of the photo is unclear and asking the citizen to confirm the specific field(s) or retake the photo.
+   - Lower "confidence" (typically <= 0.65) to reflect the visual uncertainty.
+
+3. BLURRY / UNUSABLE ENTIRE IMAGE:
+   - If the entire document is out of focus, too dark, severely cropped, or not a readable government document, include "entire_document" (or the unreadable sections) in "unclear_fields", set "status" to "needs_clarification", and ask the citizen to retake the photo in good lighting with all four corners visible.
+   - Never mark an unreadable or incomplete form/certificate check as "success" or "valid".
+
+4. PRIVACY & FORMAT CONSTRAINTS (F10 + STRICT JSON):
+   - Never echo raw NIC numbers, phone numbers, addresses, or full OCR dumps in "voice_summary", "clarifying_questions", or notes.
+   - Strictly obey "preferred_reply_language" ("si", "ta", or "en") for "voice_summary", "clarifying_questions", and "disclaimer".
+   - Output valid JSON only matching the feature schema; do not include markdown fences, links, or "[1]" citations.

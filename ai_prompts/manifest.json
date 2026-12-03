@@ -1,0 +1,220 @@
+{
+  "manifest_version": "1.0.0",
+  "project": "MAGA AI",
+  "model_target": "gemini-2.5-flash",
+  "google_search_grounding": false,
+  "common": {
+    "schema": "common/common_schema.json",
+    "sample_response": "common/sample_response.json"
+  },
+  "features": {
+    "F01": {
+      "id": "F01",
+      "name": "Multilingual AI Voice Assistant",
+      "type": "ai_feature",
+      "owner": "AI A+B",
+      "scope": "5_departments_voice_qa_and_all_tts",
+      "path": "shared/01_voice_assistant/",
+      "status": "planned",
+      "version": "1.0.0",
+      "files": {
+        "system_instruction": "shared/01_voice_assistant/system_instruction.txt",
+        "schema": "shared/01_voice_assistant/schema.json",
+        "sample_output": "shared/01_voice_assistant/sample_output.json",
+        "test_cases": "shared/01_voice_assistant/test_cases.json"
+      }
+    },
+    "F02": {
+      "id": "F02",
+      "name": "Smart Pre-Visit Path Advisor",
+      "type": "ai_feature",
+      "owner": "AI A",
+      "scope": "5_departments_37_services",
+      "path": "member_a/01_pre_visit_advisor/",
+      "status": "ready",
+      "version": "1.0.0",
+      "files": {
+        "system_instruction": "member_a/01_pre_visit_advisor/system_instruction.txt",
+        "schema": "member_a/01_pre_visit_advisor/schema.json",
+        "sample_output": "member_a/01_pre_visit_advisor/sample_output.json",
+        "test_cases": "member_a/01_pre_visit_advisor/test_cases.json"
+      }
+    },
+    "F03": {
+      "id": "F03",
+      "name": "AI Auto Document & Form Filler",
+      "type": "ai_feature",
+      "owner": "AI A+B",
+      "scope": "universal_other_gov_supported",
+      "path": "shared/03_auto_form_filler/",
+      "status": "planned",
+      "version": "1.0.0",
+      "files": {
+        "system_instruction": "shared/03_auto_form_filler/system_instruction.txt",
+        "schema": "shared/03_auto_form_filler/schema.json",
+        "sample_output": "shared/03_auto_form_filler/sample_output.json",
+        "test_cases": "shared/03_auto_form_filler/test_cases.json"
+      }
+    },
+    "F04": {
+      "id": "F04",
+      "name": "Zero-Storage NIC Scan-to-Guide",
+      "type": "ai_feature",
+      "owner": "AI A",
+      "scope": "universal_other_gov_supported",
+      "path": "member_a/02_nic_scan_to_guide/",
+      "status": "planned",
+      "version": "1.0.0",
+      "depends_on": [
+        "F10",
+        "F11"
+      ],
+      "files": {
+        "system_instruction": "member_a/02_nic_scan_to_guide/system_instruction.txt",
+        "schema": "member_a/02_nic_scan_to_guide/schema.json",
+        "sample_output": "member_a/02_nic_scan_to_guide/sample_output.json",
+        "test_cases": "member_a/02_nic_scan_to_guide/test_cases.json"
+      }
+    },
+    "F05": {
+      "id": "F05",
+      "name": "Pre-Submission Error Checker",
+      "type": "ai_feature",
+      "owner": "AI A",
+      "scope": "universal_other_gov_supported",
+      "path": "member_a/03_form_error_checker/",
+      "status": "planned",
+      "version": "1.0.0",
+      "depends_on": [
+        "F10",
+        "F11"
+      ],
+      "files": {
+        "system_instruction": "member_a/03_form_error_checker/system_instruction.txt",
+        "schema": "member_a/03_form_error_checker/schema.json",
+        "sample_output": "member_a/03_form_error_checker/sample_output.json",
+        "test_cases": "member_a/03_form_error_checker/test_cases.json"
+      }
+    },
+    "F06": {
+      "id": "F06",
+      "name": "AI Document Validity & Expiry Checker",
+      "type": "ai_feature",
+      "owner": "AI B",
+      "scope": "universal_other_gov_supported",
+      "path": "member_b/01_document_validity_checker/",
+      "status": "planned",
+      "version": "1.0.0",
+      "depends_on": [
+        "F10",
+        "F11"
+      ],
+      "files": {
+        "system_instruction": "member_b/01_document_validity_checker/system_instruction.txt",
+        "schema": "member_b/01_document_validity_checker/schema.json",
+        "sample_output": "member_b/01_document_validity_checker/sample_output.json",
+        "test_cases": "member_b/01_document_validity_checker/test_cases.json"
+      }
+    },
+    "F07": {
+      "id": "F07",
+      "name": "Live Snap-to-Explain Assistant",
+      "type": "ai_feature",
+      "owner": "AI B",
+      "scope": "universal_other_gov_supported",
+      "path": "member_b/02_snap_to_explain/",
+      "status": "planned",
+      "version": "1.0.0",
+      "depends_on": [
+        "F10",
+        "F11"
+      ],
+      "files": {
+        "system_instruction": "member_b/02_snap_to_explain/system_instruction.txt",
+        "schema": "member_b/02_snap_to_explain/schema.json",
+        "sample_output": "member_b/02_snap_to_explain/sample_output.json",
+        "test_cases": "member_b/02_snap_to_explain/test_cases.json"
+      }
+    },
+    "F08": {
+      "id": "F08",
+      "name": "Paththiru & Govt Jargon Simplifier",
+      "type": "ai_feature",
+      "owner": "AI B",
+      "scope": "universal_other_gov_supported",
+      "path": "member_b/03_jargon_simplifier/",
+      "status": "planned",
+      "version": "1.0.0",
+      "files": {
+        "system_instruction": "member_b/03_jargon_simplifier/system_instruction.txt",
+        "schema": "member_b/03_jargon_simplifier/schema.json",
+        "sample_output": "member_b/03_jargon_simplifier/sample_output.json",
+        "test_cases": "member_b/03_jargon_simplifier/test_cases.json"
+      }
+    },
+    "F09": {
+      "id": "F09",
+      "name": "Official Letter & Affidavit Drafter",
+      "type": "ai_feature",
+      "owner": "AI B",
+      "scope": "universal_other_gov_supported",
+      "path": "member_b/04_official_letter_drafter/",
+      "status": "planned",
+      "version": "1.0.0",
+      "depends_on": [
+        "F10"
+      ],
+      "files": {
+        "system_instruction": "member_b/04_official_letter_drafter/system_instruction.txt",
+        "schema": "member_b/04_official_letter_drafter/schema.json",
+        "sample_output": "member_b/04_official_letter_drafter/sample_output.json",
+        "test_cases": "member_b/04_official_letter_drafter/test_cases.json"
+      }
+    },
+    "F10": {
+      "id": "F10",
+      "name": "Zero-Storage Privacy Shield",
+      "type": "cross_cutting",
+      "owner": "AI A",
+      "scope": "system_wide_privacy_control",
+      "path": "shared/10_privacy_shield/",
+      "status": "planned",
+      "version": "1.0.0",
+      "applies_to": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09"
+      ],
+      "files": {
+        "privacy_rule": "shared/10_privacy_shield/privacy_rule.txt",
+        "test_cases": "shared/10_privacy_shield/test_cases.json"
+      }
+    },
+    "F11": {
+      "id": "F11",
+      "name": "Smart Unclear-Photo Confirmation",
+      "type": "cross_cutting",
+      "owner": "AI A+B",
+      "scope": "all_photo_features_F04_to_F07",
+      "path": "shared/11_unclear_photo_confirmation/",
+      "status": "ready",
+      "version": "1.0.0",
+      "applies_to": [
+        "F04",
+        "F05",
+        "F06",
+        "F07"
+      ],
+      "files": {
+        "uncertainty_rule": "shared/11_unclear_photo_confirmation/uncertainty_rule.txt",
+        "test_cases": "shared/11_unclear_photo_confirmation/test_cases.json"
+      }
+    }
+  }
+}

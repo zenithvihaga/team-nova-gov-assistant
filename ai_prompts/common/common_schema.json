@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maga.ai/schemas/common_schema.json",
+  "title": "CommonAIResponse",
+  "description": "Canonical MAGA AI response envelope shared across AI prompt schemas and Backend Pydantic models.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "detected_language",
+    "preferred_reply_language",
+    "department",
+    "pii_redacted",
+    "confidence",
+    "voice_summary",
+    "data",
+    "unclear_fields",
+    "clarifying_questions",
+    "disclaimer"
+  ],
+  "properties": {
+    "contract_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Server-injected API contract version (e.g., 1.0.0)."
+    },
+    "feature_id": {
+      "type": "string",
+      "enum": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "F05",
+        "F06",
+        "F07",
+        "F08",
+        "F09",
+        "F10",
+        "F11"
+      ],
+      "description": "Server-injected MAGA AI feature identifier."
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Server-injected UUID or trace identifier."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "needs_clarification",
+        "out_of_scope",
+        "error"
+      ],
+      "description": "Execution outcome status."
+    },
+    "detected_language": {
+      "type": "string",
+      "enum": [
+        "si",
+        "ta",
+        "en",
+        "singlish",
+        "tanglish",
+        "unknown"
+      ],
+      "description": "Detected language or transliterated script of the citizen's input."
+    },
+    "preferred_reply_language": {
+      "type": "string",
+      "enum": [
+        "si",
+        "ta",
+        "en"
+      ],
+      "description": "Persisted user reply language preference selected on first app launch or Settings."
+    },
+    "department": {
+      "type": "string",
+      "enum": [
+        "DMT",
+        "IMMIGRATION",
+        "DS_GN",
+        "RGD_LAND",
+        "LOCAL_GOV",
+        "OTHER_GOV",
+        "UNKNOWN"
+      ],
+      "description": "Target Sri Lankan government service group."
+    },
+    "pii_redacted": {
+      "type": "boolean",
+      "description": "True if raw PII (NIC, phone, address, or uploaded media buffers) was masked/omitted per F10 zero-storage rules."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Model uncertainty estimate (0.0 to 1.0). Never a legal or official acceptance guarantee."
+    },
+    "voice_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise 1-2 warm spoken sentences in preferred_reply_language for F01 TTS playback, without raw PII."
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Typed feature-specific payload, or null when no structured payload applies."
+    },
+    "unclear_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "List of blurry, occluded, or unreadable document field keys requiring user confirmation (F11)."
+    },
+    "clarifying_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Plain-language questions in preferred_reply_language; non-empty when status is needs_clarification."
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short reminder in preferred_reply_language to verify latest fees, procedures, and office hours with the official office."
+    }
+  }
+}

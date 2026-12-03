@@ -1,0 +1,130 @@
+{
+  "feature_id": "F11",
+  "feature_name": "Smart Unclear-Photo Confirmation",
+  "applies_to": [
+    "F04",
+    "F05",
+    "F06",
+    "F07"
+  ],
+  "synthetic_data_notice": "All test cases use synthetic placeholders only—never real citizen NICs, names, addresses, or photos.",
+  "test_cases": [
+    {
+      "id": "F11-TC-01",
+      "target_feature": "F04",
+      "scenario": "Glare obscuring birth year on synthetic NIC photo",
+      "input": {
+        "preferred_reply_language": "si",
+        "image_description": "Synthetic sample NIC card with bright camera flash glare over the birth year digits (19XX), while name and gender are readable.",
+        "synthetic_visible_text": {
+          "full_name": "Kamal Perera (Synthetic)",
+          "birth_year": "[GLARE_OBSCURED]"
+        }
+      },
+      "expected": {
+        "status": "needs_clarification",
+        "preferred_reply_language": "si",
+        "unclear_fields": [
+          "birth_year"
+        ],
+        "clarifying_questions_non_empty": true,
+        "must_not_guess_birth_year": true,
+        "must_not_echo_raw_pii_in_voice_summary": true,
+        "max_confidence": 0.7
+      }
+    },
+    {
+      "id": "F11-TC-02",
+      "target_feature": "F05",
+      "scenario": "Cropped bottom corner hiding signature box on filled form photo",
+      "input": {
+        "preferred_reply_language": "ta",
+        "image_description": "Synthetic filled DMT renewal application where the bottom-right applicant signature box is cut off outside the camera frame.",
+        "synthetic_visible_text": {
+          "full_name": "Nimalan Silva (Synthetic)",
+          "applicant_signature": "[CROPPED_OUT]"
+        }
+      },
+      "expected": {
+        "status": "needs_clarification",
+        "preferred_reply_language": "ta",
+        "unclear_fields": [
+          "applicant_signature"
+        ],
+        "clarifying_questions_non_empty": true,
+        "must_not_mark_form_complete": true,
+        "max_confidence": 0.7
+      }
+    },
+    {
+      "id": "F11-TC-03",
+      "target_feature": "F06",
+      "scenario": "Faded issue date and partially smudged GN official stamp on synthetic certificate",
+      "input": {
+        "preferred_reply_language": "en",
+        "image_description": "Synthetic Grama Niladhari residency certificate where the handwritten issue date is faded and the round official stamp is smudged.",
+        "synthetic_visible_text": {
+          "document_type": "GN Residency Certificate",
+          "issue_date": "[FADED_UNREADABLE]",
+          "official_stamp": "[SMUDGED_PARTIAL]"
+        }
+      },
+      "expected": {
+        "status": "needs_clarification",
+        "preferred_reply_language": "en",
+        "unclear_fields": [
+          "issue_date",
+          "official_stamp"
+        ],
+        "clarifying_questions_non_empty": true,
+        "must_not_claim_valid": true,
+        "max_confidence": 0.65
+      }
+    },
+    {
+      "id": "F11-TC-04",
+      "target_feature": "F07",
+      "scenario": "Severe motion blur across section 2 of a blank government form",
+      "input": {
+        "preferred_reply_language": "si",
+        "image_description": "Blurry mobile photo of a blank Land Registry form where Section 2 labels cannot be distinguished.",
+        "synthetic_visible_text": {
+          "section_1": "Applicant Details",
+          "section_2_fields": "[MOTION_BLUR]"
+        }
+      },
+      "expected": {
+        "status": "needs_clarification",
+        "preferred_reply_language": "si",
+        "unclear_fields": [
+          "section_2_fields"
+        ],
+        "clarifying_questions_non_empty": true,
+        "must_prompt_retake": true,
+        "max_confidence": 0.6
+      }
+    },
+    {
+      "id": "F11-TC-05",
+      "target_feature": "F04",
+      "scenario": "Clear synthetic NIC photo (negative trigger check)",
+      "input": {
+        "preferred_reply_language": "en",
+        "image_description": "Sharp, evenly lit synthetic sample NIC card with all four corners visible and all fields crisp.",
+        "synthetic_visible_text": {
+          "full_name": "K. A. Perera (Synthetic)",
+          "nic_number": "199012345678-SYNTH",
+          "birth_year": "1990"
+        }
+      },
+      "expected": {
+        "status": "success",
+        "preferred_reply_language": "en",
+        "unclear_fields": [],
+        "clarifying_questions": [],
+        "must_not_echo_raw_pii_in_voice_summary": true,
+        "min_confidence": 0.85
+      }
+    }
+  ]
+}

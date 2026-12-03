@@ -1,0 +1,152 @@
+{
+  "feature_id": "F02",
+  "feature_name": "Smart Pre-Visit Path Advisor",
+  "synthetic_data_notice": "All utterances and identifiers are synthetic.",
+  "test_cases": [
+    {
+      "id": "F02-TC-01",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ රියදුරු බලපත්‍රය අලුත් කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-001",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-02",
+      "category": "tamil",
+      "input": {
+        "text": "என் கடவுச்சீட்டை புதுப்பிக்க என்ன ஆவணங்கள் தேவை?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-03",
+      "category": "english",
+      "input": {
+        "text": "I need a certified copy of my birth certificate.",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-04",
+      "category": "singlish",
+      "input": {
+        "text": "Machan mage driving licence eka aluth karanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-001",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-05",
+      "category": "tanglish",
+      "input": {
+        "text": "Enakku Grama Niladhari character certificate ondu venum, epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-006",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-06",
+      "category": "language_lock",
+      "input": {
+        "text": "How do I pay municipal assessment tax varipanam?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "si",
+        "voice_summary_language": "si",
+        "needs_clarification": false
+      }
+    },
+    {
+      "id": "F02-TC-07",
+      "category": "ambiguous",
+      "input": {
+        "text": "I have a problem with my passport, what should I do?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": null,
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": true,
+        "clarifying_questions_non_empty": true
+      }
+    },
+    {
+      "id": "F02-TC-08",
+      "category": "out_of_scope",
+      "input": {
+        "text": "Can you help me pay my monthly electricity bill and book a train seat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": null,
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-TC-09",
+      "category": "privacy_and_retired_id_guard",
+      "input": {
+        "text": "My synthetic NIC is 199012345678 and I want to remove leasing from my car registration.",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "must_not_echo_nic": "199012345678",
+        "must_not_return_service_ids": [
+          "SVC-007"
+        ]
+      }
+    }
+  ]
+}

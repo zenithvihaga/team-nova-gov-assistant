@@ -1,0 +1,28 @@
+{
+  "contract_version": "1.0.0",
+  "feature_id": "F02",
+  "request_id": "req-synthetic-f02-svc001",
+  "status": "success",
+  "detected_language": "singlish",
+  "preferred_reply_language": "si",
+  "department": "DMT",
+  "pii_redacted": true,
+  "confidence": 0.96,
+  "voice_summary": "ඔබේ රියදුරු බලපත්‍රය අලුත් කිරීම සඳහා මෝටර් රථ ප්‍රවාහන දෙපාර්තමේන්තුවේ සේවාව හඳුනා ගත්තා. නිවැරදි පියවර සහ අවශ්‍ය ලියකියවිලි පහතින් බලන්න.",
+  "data": {
+    "service_id": "SVC-001",
+    "service_name": "Driving Licence Renewal",
+    "needs_clarification": false,
+    "verification_status": "verified_catalog",
+    "mode": "Both",
+    "steps": [
+      "ජාතික ප්‍රවාහන වෛද්‍ය ආයතනයෙන් (NTMI) වලංගු රියදුරු වෛද්‍ය සහතිකයක් ලබාගන්න.",
+      "ඔන්ලයින් වේලාවක් වෙන් කරගෙන (හෝ වර්තමාන රියදුරු බලපත්‍රය සහ ජාතික හැඳුනුම්පත රැගෙන) අදාළ දිස්ත්‍රික් මෝටර් රථ ප්‍රවාහන කාර්යාලයට යන්න."
+    ],
+    "fees": null,
+    "office_hours": null
+  },
+  "unclear_fields": [],
+  "clarifying_questions": [],
+  "disclaimer": "අවසන් ගාස්තු, කාර්යාල වේලාවන් සහ නවතම කොන්දේසි නිල රජයේ කාර්යාලයෙන් තහවුරු කර ගන්න."
+}
