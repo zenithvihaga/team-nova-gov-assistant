@@ -1,10 +1,13 @@
 {
   "feature_id": "F02",
   "feature_name": "Smart Pre-Visit Path Advisor",
+  "evaluation_set_version": "1.0.0",
+  "core_utterance_count": 185,
   "synthetic_data_notice": "All utterances and identifiers are synthetic.",
   "test_cases": [
     {
-      "id": "F02-TC-01",
+      "id": "F02-EVAL-001",
+      "suite": "core_185",
       "category": "sinhala",
       "input": {
         "text": "මගේ රියදුරු බලපත්‍රය අලුත් කරගන්නේ කොහොමද?",
@@ -20,15 +23,16 @@
       }
     },
     {
-      "id": "F02-TC-02",
+      "id": "F02-EVAL-002",
+      "suite": "core_185",
       "category": "tamil",
       "input": {
-        "text": "என் கடவுச்சீட்டை புதுப்பிக்க என்ன ஆவணங்கள் தேவை?",
+        "text": "எனது சாரதி அனுமதிப்பத்திரத்தை புதுப்பிப்பது எப்படி?",
         "preferred_reply_language": "ta"
       },
       "expected": {
-        "service_id": "SVC-004",
-        "department": "IMMIGRATION",
+        "service_id": "SVC-001",
+        "department": "DMT",
         "detected_language": "ta",
         "preferred_reply_language": "ta",
         "needs_clarification": false,
@@ -36,15 +40,16 @@
       }
     },
     {
-      "id": "F02-TC-03",
+      "id": "F02-EVAL-003",
+      "suite": "core_185",
       "category": "english",
       "input": {
-        "text": "I need a certified copy of my birth certificate.",
+        "text": "How do I renew my expired driving licence?",
         "preferred_reply_language": "en"
       },
       "expected": {
-        "service_id": "SVC-027",
-        "department": "RGD_LAND",
+        "service_id": "SVC-001",
+        "department": "DMT",
         "detected_language": "en",
         "preferred_reply_language": "en",
         "needs_clarification": false,
@@ -52,10 +57,11 @@
       }
     },
     {
-      "id": "F02-TC-04",
+      "id": "F02-EVAL-004",
+      "suite": "core_185",
       "category": "singlish",
       "input": {
-        "text": "Machan mage driving licence eka aluth karanne kohomada?",
+        "text": "Machan mage driving licence eka expire wela, aluth karanne kohomada?",
         "preferred_reply_language": "si"
       },
       "expected": {
@@ -68,10 +74,1201 @@
       }
     },
     {
-      "id": "F02-TC-05",
+      "id": "F02-EVAL-005",
+      "suite": "core_185",
       "category": "tanglish",
       "input": {
-        "text": "Enakku Grama Niladhari character certificate ondu venum, epdi edukurathu?",
+        "text": "Enoda driving licence renew pannanum, athuku enna seiyanum?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-001",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-006",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ රියදුරු බලපත්‍රය නැති වෙලා, අනුපිටපතක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-002",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-007",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது சாரதி அனுமதிப்பத்திரம் தொலைந்துவிட்டது, பிரதி ஒன்றை பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-002",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-008",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "I lost my driving licence. How can I apply for a duplicate driving licence?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-002",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-009",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage driving licence eka nathi wela, duplicate ekak ganna one kohomada ganne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-002",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-010",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda driving licence tholanjiduchu, duplicate copy epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-002",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-011",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "අලුතින් රියදුරු බලපත්‍රයක් ගන්න ලර්නර්ස් පර්මිට් එකයි ට්‍රයල් එකයි දාන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-008",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-012",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "புதிய சாரதி அனுமதிப்பத்திரம் பெற கற்றல் அனுமதியும் சாரதி பரீட்சையும் எடுப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-008",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-013",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for a new driving licence including the learner's permit and driving trial?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-008",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-014",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Aluthin driving licence ekak ganna learners permit ekai trial ekai book karanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-008",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-015",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Puthusa driving licence eduka learners permit um trial um epdi apply panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-008",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-016",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ තියෙන රියදුරු බලපත්‍රයට අලුත් වාහන පන්තියක් එකතු කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-009",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-017",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது சாரதி அனுமதிப்பத்திரத்தில் புதிய வாகன வகுப்பை சேர்ப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-009",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-018",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How can I add a heavy vehicle class to my existing driving licence?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-009",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-019",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage thiyena driving licence ekata aluth wahana class ekak add karaganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-009",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-020",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda driving licence la puthu vehicle class add pannanum, enna seiyanum?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-009",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-021",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ රියදුරු බලපත්‍රයේ නම සහ ලිපිනය වෙනස් කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-010",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-022",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது சாரதி அனுமதிப்பத்திரத்தில் உள்ள பெயர் மற்றும் முகவரியை மாற்றுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-010",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-023",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "I need to update my address and name on my driving licence.",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-010",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-024",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage driving licence eke address eka saha nama update karaganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-010",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-025",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda driving licence la address um perum mathanum, epdi update panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-010",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-026",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මම ගත්ත වාහනයේ අයිතිය මගේ නමට පවරා ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-011",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-027",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "நான் வாங்கிய வாகனத்தின் உரிமையை எனது பெயருக்கு மாற்றுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-011",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-028",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I transfer vehicle ownership into my name under normal or one-day service?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-011",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-029",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mama ganna car eka mage namata transfer karaganna one, one-day transfer puluwanda?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-011",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-030",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Naan vaangina vandiya en peruku ownership transfer pannanum, epdi seirathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-011",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-031",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ වාහනයේ පොත නැති වෙලා, අනුපිටපත් ලියාපදිංචි සහතිකයක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-012",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-032",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது வாகனத்தின் பதிவுப் புத்தகம் தொலைந்துவிட்டது, பிரதி CR புத்தகம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-012",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-033",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "My vehicle CR book is lost. How do I obtain a duplicate Certificate of Registration?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-012",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-034",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage bike eke CR book eka nathi wela, duplicate potha ganna kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-012",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-035",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda vandi CR book tholanjiduchu, duplicate CR book epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-012",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-036",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "වාහන ලීසිං එක ගෙවලා ඉවරයි, වාහන පොතෙන් ලීසිං එක අයින් කරන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-037",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "வாகன லீசிங் கட்டி முடித்துவிட்டேன், பதிவிலிருந்து லீசிங்கை நீக்குவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-038",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "I finished paying off my vehicle lease. How do I delete the leasing endorsement from DMT records?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-039",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Wahane leasing eka gewala iwarai, CR book eken lease eka ain karanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-040",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Vandi leasing katti mudichiten, book la irunthu lease ah epdi delete panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-013",
+        "department": "DMT",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-041",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "පළමු වතාවට අලුත් ගමන් බලපත්‍රයක් හදාගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-003",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-042",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "முதல் தடவையாக புதிய கடவுச்சீட்டுக்கு விண்ணப்பிப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-003",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-043",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for a brand new Sri Lankan passport via normal or one-day service?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-003",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-044",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "First time aluth passport ekak hadaganna one, kohomada apply karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-003",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-045",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "First time puthu passport edukanum, normal allathu one-day epdi apply panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-003",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-046",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ පරණ ගමන් බලපත්‍රය කල් ඉකුත් වෙලා, ඒක අලුත් කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-047",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது கடவுச்சீட்டை புதுப்பிக்க என்ன ஆவணங்கள் தேவை?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-048",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "My passport is expiring soon. What is the procedure to renew my passport?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-049",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage parana passport eka expire wenna lagai, aluth karaganne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-050",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda pazhaya passport expire aagapoguthu, atha epdi renew panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-004",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-051",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ ගමන් බලපත්‍රය නැති වෙලා, අලුත් එකක් ගන්නයි ඉල්ලීම් ලිපිය හදන්නයි උදව් කරන්න.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-005",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-052",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது கடவுச்சீட்டு தொலைந்துவிட்டது, புதிய கடவுச்சீட்டும் கோரிக்கை கடிதமும் எவ்வாறு பெறுவது?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-005",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-053",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "My passport was lost and damaged; how do I replace it and prepare the request letter?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-005",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-054",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage passport eka nathi wela, eka ganna letter ekai procedures tika kiyannako.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-005",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-055",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda passport tholanjiduchu, puthusa eduka request letter um procedure um sollunga.",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-005",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-056",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "අවුරුදු 16ට අඩු මගේ දරුවාට ගමන් බලපත්‍රයක් හදාගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-014",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-057",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "16 வயதுக்குட்பட்ட எனது குழந்தைக்கு கடவுச்சீட்டு பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-014",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-058",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for a passport for my child who is under 16 years old?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-014",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-059",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Awurudu 16ta adu mage babata passport ekak hadaganna one, kohomada ganne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-014",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-060",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "16 vayasuku kuraivaana en kozhanthaiku passport edukanum, epdi apply panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-014",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-061",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ ගමන් බලපත්‍රයේ රැකියාව සහ නම සංශෝධනය කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-015",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-062",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது கடவுச்சீட்டில் பெயர் மற்றும் தொழிலை திருத்துவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-015",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-063",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How can I amend my profession, name, or NIC number in my current passport?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-015",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-064",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mage passport eke job eka saha nama amend karaganna one, kohomada karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-015",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-065",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda passport la profession um perum change pannanum, epdi amendment panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-015",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-066",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "හදිසි විදේශ ගමනක් සඳහා හදිසි ගමන් සහතිකයක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-016",
+        "department": "IMMIGRATION",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-067",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "அவசர பயணத்திற்காக அவசர கடவுச்சீட்டு சான்றிதழ் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-016",
+        "department": "IMMIGRATION",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-068",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I obtain an Emergency Certificate from the Department of Immigration?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-016",
+        "department": "IMMIGRATION",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-069",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Hadisi gamanakata emergency certificate ekak passport office eken ganna puluwanda?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-016",
+        "department": "IMMIGRATION",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-070",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Urgent ah poga immigration la emergency certificate epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-016",
+        "department": "IMMIGRATION",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-071",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ග්‍රාම නිලධාරී මහත්තයාගෙන් පදිංචි සහ චරිත සහතිකයක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-006",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-072",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "கிராம உத்தியோகத்தரிடம் வதிவிட மற்றும் நன்னடத்தை சான்றிதழ் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-006",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-073",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I get a residency and character certificate from my Grama Niladhari?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-006",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-074",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mata Grama Niladhari gen padinchi sahathikayak saha charitha sahathikayak ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-006",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-075",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enakku Grama Niladhari kitta irunthu character certificate um residency certificate um venum.",
         "preferred_reply_language": "ta"
       },
       "expected": {
@@ -84,7 +1281,1880 @@
       }
     },
     {
+      "id": "F02-EVAL-076",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "පොලිස් නිෂ්කාශන වාර්තාව සඳහා ග්‍රාම නිලධාරී අනුමැතිය ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-017",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-077",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "பொலிஸ் நற்சான்றிதழுக்காக கிராம உத்தியோகத்தரின் அங்கீகாரம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-017",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-078",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I get the Grama Niladhari endorsement needed for a Police Clearance Certificate?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-017",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-079",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Police clearance report ekata Grama Niladhari ge endorsement eka ganna kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-017",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-080",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Police clearance certificate ku Grama Niladhari sign epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-017",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-081",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ජාතික හැඳුනුම්පත අලුතින් ගන්න හෝ නැති වුණාම ග්‍රාම නිලධාරී සහ ප්‍රාදේශීය ලේකම් අනුමැතිය ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-018",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-082",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "தேசிய அடையாள அட்டை புதிதாக பெற அல்லது தொலைந்தால் கிராம உத்தியோகத்தர் அங்கீகாரம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-018",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-083",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I get the GN and Divisional Secretariat endorsement for a new, lost, or amended NIC?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-018",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-084",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "NIC eka nathi wela hari aluthin ganna hari Grama Niladhari endorsement eka ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-018",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-085",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "NIC tholanjiduchu illana puthusa eduka GN endorsement epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-018",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-086",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ප්‍රාදේශීය ලේකම් කාර්යාලයේ මගේ ව්‍යාපාර නාමය ලියාපදිංචි කරගන්නේ හෝ අලුත් කරන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-019",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-087",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "பிரதேச செயலகத்தில் எனது வணிகப் பெயரை பதிவு செய்வது அல்லது புதுப்பிப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-019",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-088",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I register or renew my business name at the Divisional Secretariat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-019",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-089",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Pradeshiya lekam office eke mage business name eka register karanna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-019",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-090",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "DS office la enoda business name register illana renew epdi panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-019",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-091",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් වාහන ආදායම් බලපත්‍රය ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-020",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-092",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "பிரதேச செயலகத்தில் வாகன வருமான அனுமதிப்பத்திரம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-020",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-093",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I renew my vehicle revenue licence through the Divisional Secretariat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-020",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-094",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Wahane adayam balapathraya pradeshiya lekam karyalayen ganna kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-020",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-095",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "DS office la enoda vandi revenue licence epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-020",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-096",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මහපොළ ශිෂ්‍යත්වය හෝ වෛද්‍ය ආධාර සඳහා ආදායම් සහතිකයක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-021",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-097",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "மஹபொல புலமைப்பரிசில் அல்லது மருத்துவ உதவிக்காக வருமான சான்றிதழ் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-021",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-098",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How can I obtain an official income certificate for Mahapola, scholarships, or medical aid?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-021",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-099",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Mahapola saha scholarship walata adaym sahathikayak DS office eken ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-021",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-100",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Mahapola allathu medical aid ku income certificate epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-021",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-101",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "වැඩිහිටි හැඳුනුම්පත සහ වැඩිහිටි දීමනාව සඳහා අයදුම් කරන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-022",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-102",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "மூத்த குடிமக்கள் அடையாள அட்டை மற்றும் நலன்புரி கொடுப்பனவுகளுக்கு விண்ணப்பிப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-022",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-103",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for a Senior Citizen ID card and welfare allowances at the Divisional Secretariat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-022",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-104",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Wadihiti hadunumpatha saha wadihiti deemana ganna kohomada apply karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-022",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-105",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Senior citizen ID card um welfare allowance um epdi apply panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-022",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-106",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "අස්වැසුම හෝ ආපදා සහන ආධාර සඳහා ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් අයදුම් කරන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-023",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-107",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "அஸ்வெசும அல்லது அனர்த்த நிவாரண உதவிக்காக பிரதேச செயலகத்தில் விண்ணப்பிப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-023",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-108",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for Aswesuma welfare benefits or disaster relief through the Divisional Secretariat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-023",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-109",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Aswesuma adhara hari apada sahana hari ganna DS office ekata yanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-023",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-110",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Aswesuma illana disaster relief udavi DS office la epdi ketkurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-023",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-111",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ඉඩමේ ගසක් කපන්න හෝ දැව ප්‍රවාහනයට අවසර පත්‍රයක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-024",
+        "department": "DS_GN",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-112",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "மரம் வெட்டுவதற்கும் மரத்தளபாடங்கள் கொண்டு செல்வதற்கும் அனுமதிப்பத்திரம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-024",
+        "department": "DS_GN",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-113",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I obtain a tree felling or timber transport permit from the Divisional Secretariat?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-024",
+        "department": "DS_GN",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-114",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Idame kos gahak kapanna timber permit ekak ganna one kohomada ganne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-024",
+        "department": "DS_GN",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-115",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Maram vetta illana timber kondu poga DS office la permit epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-024",
+        "department": "DS_GN",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-116",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ඉඩමක පත්තිරු උද්ධෘතයක් හෙවත් භාරකාරත්ව පරීක්ෂාවක් ඉඩම් කාර්යාලයෙන් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-025",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-117",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "காணிப் பதிவகத்தில் இருந்து பத்திரு அல்லது சுமை சான்றிதழ் எடுப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-025",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-118",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I check and obtain a Paththiru encumbrance extract at the Land Registry?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-025",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-119",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Idame paththiru copy ekak land registry eken ganna one kohomada check karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-025",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-120",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Nilathoda paththiru extract Land Registry la irunthu epdi check panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-025",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-121",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ඉඩම් ඔප්පුවක් ලියාපදිංචි කිරීම සහ මුද්දර ගාස්තු ගැන දැනගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-026",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-122",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "காணி உறுதியை பதிவு செய்வது மற்றும் முத்திரை வரி விபரங்களை அறிவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-026",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-123",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How does land deed registration and stamp duty payment work at the Land Registry?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-026",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-124",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Idam oppuwak register karanna saha stamp duty gewanna mokada karanna one?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-026",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-125",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Kaani uruthi register panrathukum stamp duty pathiyum details venum.",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-026",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-126",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "උප්පැන්න, විවාහ හෝ මරණ සහතිකයක සහතික කළ පිටපතක් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-127",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "பிறப்பு, திருமணம் அல்லது இறப்பு சான்றிதழின் சான்றுப்படுத்தப்பட்ட பிரதியை பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-128",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How can I get a certified copy of a birth, marriage, or death certificate?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-129",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Uppanna sahathike ho wiwaha sahathike certified copy ekak ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-130",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enakku birth certificate illana marriage certificate oda certified copy venum.",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-027",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-131",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "මගේ උප්පැන්න සහතිකයේ නමේ හෝ දත්තවල වැරැද්දක් නිවැරදි කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-028",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-132",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "எனது பிறப்பு சான்றிதழில் உள்ள பெயர் அல்லது விபரங்களை திருத்துவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-028",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-133",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I apply for an amendment to correct a spelling error on a birth certificate?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-028",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-134",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Uppanna sahathike nama waradila thiyenawa, eka amend karaganne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-028",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-135",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Enoda birth certificate la peru thappa iruku, atha epdi amend panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-028",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-136",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ප්‍රමාද වූ උපතක් හෝ මරණයක් ලියාපදිංචි කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-029",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-137",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "தாமதமான பிறப்பு அல்லது இறப்பை பதிவு செய்வது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-029",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-138",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "What is the process for late registration of a birth or death?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-029",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-139",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Kalen passe pramadha wuna upathak register karaganna one, mokada karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-029",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-140",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Late aana birth illana death ah epdi register panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-029",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-141",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "විවාහ ලියාපදිංචිය සඳහා දැනුම් දීම සහ අවශ්‍ය ලියකියවිලි මොනවාද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-030",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-142",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "திருமண பதிவுக்கு அறிவிப்பு கொடுப்பதும் தேவையான ஆவணங்களும் எவை?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-030",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-143",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "What is the procedure and documentation needed to register a marriage?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-030",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-144",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Wiwahaya register karanna notice denna saha yanna one kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-030",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-145",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Marriage register panrathuku notice kuduka enna seiyanum?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-030",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-146",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ඉඩමක හිමිකම් ලේඛන හෝ බිම්සවිය හිමිකම් සහතිකය පරීක්ෂා කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-031",
+        "department": "RGD_LAND",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-147",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "காணி உரிமை ஆவணங்கள் அல்லது பத்திரங்களின் உண்மைத்தன்மையை சரிபார்ப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-031",
+        "department": "RGD_LAND",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-148",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I verify title documents for a land parcel at the Land Registry?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-031",
+        "department": "RGD_LAND",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-149",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Idame title documents tika hariyata thiyenawada kiyala land registry eken check karanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-031",
+        "department": "RGD_LAND",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-150",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Kaani title document ah Land Registry la epdi check panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-031",
+        "department": "RGD_LAND",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-151",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "නගර සභාවේ වරිපනම් බදු ගෙවන්න සහ වරිපනම් නම මාරු කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-152",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "மாநகர சபையில் வரிப்பணம் செலுத்துவதும் உரிமை பெயர் மாற்றம் செய்வதும் எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-153",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I pay municipal assessment tax and mutate ownership in Varipanam records?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-154",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Nagara sabhawe waripanam gewanna saha waripanam nama maru karanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-155",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Municipal council la varipanam tax katta um peru matha um epdi panrathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-032",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-156",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "පාරේ රේඛා සහ ගොඩනැගිලි රේඛා සහතිකයක් නගර සභාවෙන් ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-033",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-157",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "வீதி எல்லை மற்றும் கட்டிட எல்லை சான்றிதழை நகர சபையில் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-033",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-158",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I obtain a Street Line and Building Line certificate from the local council?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-033",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-159",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Pradeshiya sabhawen street line saha building line certificate ekak ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-033",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-160",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Council la irunthu street line um building line certificate um epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-033",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-161",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "අලුත් ගෙයක් හදන්න ගොඩනැගිලි සැලැස්ම සභාවෙන් අනුමත කරගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-034",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-162",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "புதிய வீடு கட்ட கட்டிட வரைபட அனுமதியை சபையில் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-034",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-163",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I submit a house building plan for approval by the Municipal or Pradeshiya Sabha?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-034",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-164",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Aluth geyak hadanna building plan eka sabhawen pass karaganne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-034",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-165",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Puthu veedu katta building plan approval council la epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-034",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-166",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ගොඩනැගිල්ල හදලා ඉවරයි, අනුකූලතා සහතිකය හෙවත් COC එක ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-035",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-167",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "கட்டிடம் கட்டி முடிந்துவிட்டது, இணக்க சான்றிதழ் (COC) பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-035",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-168",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "Our building construction is complete. How do we apply for a Certificate of Conformity (COC)?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-035",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-169",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Geya hadala iwarai, sabhawen COC certificate eka ganna kohomada apply karanne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-035",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-170",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Veedu katti mudichachu, council la irunthu COC certificate epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-035",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-171",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "කඩයක් හෝ ව්‍යාපාරයක් පවත්වාගෙන යන්න සභාවෙන් වෙළඳ බලපත්‍රය ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-036",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-172",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "கடை அல்லது வணிகம் நடத்த சபையில் இருந்து வர்த்தக அனுமதிப்பத்திரம் பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-036",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-173",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I obtain or renew a Trade Licence from my Municipal or Urban Council?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-036",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-174",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Kadayak karanna pradeshiya sabhawen trade licence ekak ganna one kohomada ganne?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-036",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-175",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Kadai nadatha council la irunthu trade licence epdi edukurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-036",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-176",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ඉඩමක් කොටස් වලට කඩන්න සභාවෙන් අනුමැතිය ගන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-037",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-177",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "காணியை துண்டுகளாக பிரிப்பதற்கு சபையின் அனுமதியை பெறுவது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-037",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-178",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How do I get local council approval to subdivide a land parcel into plots?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-037",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-179",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Idama kotas walata kadanna sabhawen subdivision approval ganna one.",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-037",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-180",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Kaaniya plot ah pirika council la subdivision approval epdi vaangurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-037",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-181",
+      "suite": "core_185",
+      "category": "sinhala",
+      "input": {
+        "text": "ප්‍රාදේශීය සභාවේ හෝ නගර සභාවේ අනෙකුත් ප්‍රාදේශීය අවසර පත්‍ර ගැන විමසන්නේ කොහොමද?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-038",
+        "department": "LOCAL_GOV",
+        "detected_language": "si",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-182",
+      "suite": "core_185",
+      "category": "tamil",
+      "input": {
+        "text": "பிரதேச சபை அல்லது நகர சபையின் உள்ளூர் அனுமதிப்பத்திரங்கள் குறித்து விசாரிப்பது எப்படி?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-038",
+        "department": "LOCAL_GOV",
+        "detected_language": "ta",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-183",
+      "suite": "core_185",
+      "category": "english",
+      "input": {
+        "text": "How can I inquire about general local permits issued by the Municipal, Urban, or Pradeshiya Sabha?",
+        "preferred_reply_language": "en"
+      },
+      "expected": {
+        "service_id": "SVC-038",
+        "department": "LOCAL_GOV",
+        "detected_language": "en",
+        "preferred_reply_language": "en",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-184",
+      "suite": "core_185",
+      "category": "singlish",
+      "input": {
+        "text": "Pradeshiya sabhawe wena local permits saha banner/event awasara gana ahanne kohomada?",
+        "preferred_reply_language": "si"
+      },
+      "expected": {
+        "service_id": "SVC-038",
+        "department": "LOCAL_GOV",
+        "detected_language": "singlish",
+        "preferred_reply_language": "si",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    },
+    {
+      "id": "F02-EVAL-185",
+      "suite": "core_185",
+      "category": "tanglish",
+      "input": {
+        "text": "Pradeshiya sabha local permits pathi epdi visaarikurathu?",
+        "preferred_reply_language": "ta"
+      },
+      "expected": {
+        "service_id": "SVC-038",
+        "department": "LOCAL_GOV",
+        "detected_language": "tanglish",
+        "preferred_reply_language": "ta",
+        "needs_clarification": false,
+        "clarifying_questions": []
+      }
+    }
+  ],
+  "edge_cases": [
+    {
       "id": "F02-TC-06",
+      "suite": "edge_case",
       "category": "language_lock",
       "input": {
         "text": "How do I pay municipal assessment tax varipanam?",
@@ -101,6 +3171,7 @@
     },
     {
       "id": "F02-TC-07",
+      "suite": "edge_case",
       "category": "ambiguous",
       "input": {
         "text": "I have a problem with my passport, what should I do?",
@@ -116,6 +3187,7 @@
     },
     {
       "id": "F02-TC-08",
+      "suite": "edge_case",
       "category": "out_of_scope",
       "input": {
         "text": "Can you help me pay my monthly electricity bill and book a train seat?",
@@ -131,6 +3203,7 @@
     },
     {
       "id": "F02-TC-09",
+      "suite": "edge_case",
       "category": "privacy_and_retired_id_guard",
       "input": {
         "text": "My synthetic NIC is 199012345678 and I want to remove leasing from my car registration.",
