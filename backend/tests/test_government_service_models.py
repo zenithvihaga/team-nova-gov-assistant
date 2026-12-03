@@ -37,8 +37,8 @@ def test_valid_service_catalog() -> None:
 
     catalog = ServiceCatalog.model_validate(load_catalog_data())
 
-    assert len(catalog.service_groups) == 3
-    assert len(catalog.services) == 7
+    assert len(catalog.service_groups) == 5
+    assert len(catalog.services) == 37
 
 
 def test_valid_service_record() -> None:
@@ -48,7 +48,7 @@ def test_valid_service_record() -> None:
     service = GovernmentService.model_validate(data)
 
     assert service.service_id == "SVC-001"
-    assert service.name == "Driving Licence Renewal"
+    assert service.name == "Driving Licence Renewal (Online + Physical)"
     assert service.group_id == "Department of Motor Traffic"
 
 
@@ -81,6 +81,16 @@ def test_duplicate_service_ids() -> None:
     data["services"].append(data["services"][0].copy())
 
     with pytest.raises(ValidationError):
+        ServiceCatalog.model_validate(data)
+
+
+def test_retired_service_id_is_rejected_from_catalog() -> None:
+    """SVC-007 stays retired even if a stale row reappears."""
+    data = load_catalog_data()
+    data["services"].append({
+        **data["services"][0], "service_id": "SVC-007",
+    })
+    with pytest.raises(ValidationError, match="Retired service IDs"):
         ServiceCatalog.model_validate(data)
 
 
@@ -142,6 +152,7 @@ def test_unknown_requirements_remain_none() -> None:
         service_id="SVC-999",
         group_id="Test Department",
         name="Synthetic Test Service",
+        department_code="DMT",
     )
 
     assert service.required_documents is None

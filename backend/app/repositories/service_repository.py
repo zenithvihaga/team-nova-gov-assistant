@@ -87,6 +87,7 @@ class ServiceRepository:
                 service
                 for service in services
                 if service.group_id == group_id
+                or service.department_code == group_id
             ]
 
         return [
@@ -114,7 +115,7 @@ class ServiceRepository:
         """Retrieve a service group using its full identifier."""
 
         for group in self._catalog.service_groups:
-            if group.group_id == group_id:
+            if group.group_id == group_id or group.department_code == group_id:
                 return group.model_copy(deep=True)
 
         return None

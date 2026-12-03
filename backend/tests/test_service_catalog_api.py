@@ -37,11 +37,13 @@ def test_list_service_groups(client: TestClient) -> None:
 
     groups = response.json()
 
-    assert len(groups) == 3
+    assert len(groups) == 5
     assert {group["group_id"] for group in groups} == {
         "Department of Motor Traffic",
         "Department of Immigration and Emigration",
         "Divisional Secretariat and Grama Niladhari",
+        "Registrar General and Land Registry",
+        "Municipal, Urban and Pradeshiya Sabha",
     }
 
 
@@ -55,18 +57,20 @@ def test_list_all_services(client: TestClient) -> None:
 
     services = response.json()
 
-    assert len(services) == 7
+    assert len(services) == 37
     assert {service["service_id"] for service in services} == {
-        f"SVC-{number:03d}" for number in range(1, 8)
+        f"SVC-{number:03d}" for number in (*range(1, 7), *range(8, 39))
     }
 
 
 @pytest.mark.parametrize(
     "group_id,expected_count",
     [
-        ("Department of Motor Traffic", 2),
-        ("Department of Immigration and Emigration", 3),
-        ("Divisional Secretariat and Grama Niladhari", 2),
+        ("Department of Motor Traffic", 8),
+        ("Department of Immigration and Emigration", 6),
+        ("Divisional Secretariat and Grama Niladhari", 9),
+        ("Registrar General and Land Registry", 7),
+        ("Municipal, Urban and Pradeshiya Sabha", 7),
     ],
 )
 def test_filter_services_by_group(
@@ -102,7 +106,7 @@ def test_get_service_by_id(client: TestClient) -> None:
     service = response.json()
 
     assert service["service_id"] == "SVC-001"
-    assert service["name"] == "Driving Licence Renewal"
+    assert service["name"] == "Driving Licence Renewal (Online + Physical)"
     assert service["group_id"] == "Department of Motor Traffic"
 
 
@@ -135,6 +139,19 @@ def test_unknown_group_returns_404(
     }
 
 
+@pytest.mark.parametrize(
+    "code,count",
+    [("DMT", 8), ("IMMIGRATION", 6), ("DS_GN", 9), ("RGD_LAND", 7), ("LOCAL_GOV", 7)],
+)
+def test_filter_by_canonical_department_code(
+    client: TestClient, code: str, count: int
+) -> None:
+    """Support canonical codes without dropping legacy group-name filters."""
+    response = client.get(f"{API_PREFIX}/services", params={"group_id": code})
+    assert response.status_code == 200
+    assert len(response.json()) == count
+
+
 def test_empty_group_id_returns_422(
     client: TestClient,
 ) -> None:
@@ -147,13 +164,7 @@ def test_empty_group_id_returns_422(
 
     assert response.status_code == 422
 
-    errors = response.json()["detail"]
-
-    assert any(
-        error["loc"] == ["query", "group_id"]
-        and error["type"] == "string_too_short"
-        for error in errors
-    )
+    assert response.json() == {"detail": "Invalid request."}
 
 
 def test_catalog_unavailable_returns_503(

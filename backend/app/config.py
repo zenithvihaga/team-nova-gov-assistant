@@ -13,7 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 _REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 # Provisional model identifier from the shared API contract.
-GEMINI_MODEL: Final = "gemini-2.5-flash"
+GEMINI_MODEL: Final = "gemini-3.5-flash-lite"
 GOOGLE_SEARCH_GROUNDING_ENABLED: Final = False
 ALLOW_MOCK_FALLBACK: Final = False
 

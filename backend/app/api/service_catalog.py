@@ -61,7 +61,7 @@ def list_services(
         str | None,
         Query(
             min_length=1,
-            description="Filter services by the full service group name.",
+            description="Filter by the legacy full group name or canonical department code.",
         ),
     ] = None,
 ) -> list[GovernmentService]:

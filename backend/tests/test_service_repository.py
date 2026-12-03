@@ -27,8 +27,9 @@ def test_repository_loads_catalog(
 ) -> None:
     """Verify that the initial service catalog loads successfully."""
 
-    assert len(repository.list_service_groups()) == 3
-    assert len(repository.list_services()) == 7
+    assert len(repository.list_service_groups()) == 5
+    assert len(repository.list_services()) == 37
+    assert repository.get_service("SVC-007") is None
 
 
 def test_get_service_by_id(
@@ -40,7 +41,7 @@ def test_get_service_by_id(
 
     assert service is not None
     assert service.service_id == "SVC-001"
-    assert service.name == "Driving Licence Renewal"
+    assert service.name == "Driving Licence Renewal (Online + Physical)"
 
 
 def test_unknown_service_returns_none(
@@ -54,9 +55,11 @@ def test_unknown_service_returns_none(
 @pytest.mark.parametrize(
     "group_id,expected_count",
     [
-        ("Department of Motor Traffic", 2),
-        ("Department of Immigration and Emigration", 3),
-        ("Divisional Secretariat and Grama Niladhari", 2),
+        ("Department of Motor Traffic", 8),
+        ("Department of Immigration and Emigration", 6),
+        ("Divisional Secretariat and Grama Niladhari", 9),
+        ("Registrar General and Land Registry", 7),
+        ("Municipal, Urban and Pradeshiya Sabha", 7),
     ],
 )
 def test_filter_services_by_group(
@@ -83,6 +86,19 @@ def test_get_service_group(
 
     assert group is not None
     assert group.name == "Department of Motor Traffic"
+
+
+@pytest.mark.parametrize(
+    "code,count",
+    [("DMT", 8), ("IMMIGRATION", 6), ("DS_GN", 9), ("RGD_LAND", 7), ("LOCAL_GOV", 7)],
+)
+def test_filter_services_by_department_code(
+    repository: ServiceRepository, code: str, count: int
+) -> None:
+    """Accept canonical department filters alongside legacy group names."""
+    values = repository.list_services(code)
+    assert len(values) == count
+    assert all(service.department_code == code for service in values)
 
 
 def test_unknown_service_group(

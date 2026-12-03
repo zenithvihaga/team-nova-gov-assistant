@@ -1,104 +1,49 @@
-
 {
   "schema_version": "1.0.0",
   "service_groups": [
-    {
-      "group_id": "Department of Motor Traffic",
-      "name": "Department of Motor Traffic"
-    },
-    {
-      "group_id": "Department of Immigration and Emigration",
-      "name": "Department of Immigration and Emigration"
-    },
-    {
-      "group_id": "Divisional Secretariat and Grama Niladhari",
-      "name": "Divisional Secretariat and Grama Niladhari"
-    }
+    {"group_id": "Department of Motor Traffic", "name": "Department of Motor Traffic", "department_code": "DMT"},
+    {"group_id": "Department of Immigration and Emigration", "name": "Department of Immigration and Emigration", "department_code": "IMMIGRATION"},
+    {"group_id": "Divisional Secretariat and Grama Niladhari", "name": "Divisional Secretariat and Grama Niladhari", "department_code": "DS_GN"},
+    {"group_id": "Registrar General and Land Registry", "name": "Registrar General and Land Registry", "department_code": "RGD_LAND"},
+    {"group_id": "Municipal, Urban and Pradeshiya Sabha", "name": "Municipal, Urban and Pradeshiya Sabha", "department_code": "LOCAL_GOV"}
   ],
   "services": [
-    {
-      "service_id": "SVC-001",
-      "group_id": "Department of Motor Traffic",
-      "name": "Driving Licence Renewal",
-      "description": "Assistance with renewing a driving licence.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-002",
-      "group_id": "Department of Motor Traffic",
-      "name": "Duplicate Driving Licence",
-      "description": "Assistance with requesting a duplicate driving licence.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-003",
-      "group_id": "Department of Immigration and Emigration",
-      "name": "Passport Application",
-      "description": "Assistance with applying for a passport.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-004",
-      "group_id": "Department of Immigration and Emigration",
-      "name": "Passport Renewal",
-      "description": "Assistance with renewing a passport.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-005",
-      "group_id": "Department of Immigration and Emigration",
-      "name": "Lost Passport Request Letter",
-      "description": "Assistance with preparing a request letter related to a lost passport.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-006",
-      "group_id": "Divisional Secretariat and Grama Niladhari",
-      "name": "Residence Certificate Assistance",
-      "description": "Guidance related to obtaining a residence certificate.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    },
-    {
-      "service_id": "SVC-007",
-      "group_id": "Divisional Secretariat and Grama Niladhari",
-      "name": "General Certification Assistance",
-      "description": "Guidance related to general certification services.",
-      "required_documents": null,
-      "eligibility": null,
-      "procedure": null,
-      "fees": null,
-      "sources": [],
-      "verification_status": "pending"
-    }
+    {"service_id":"SVC-001","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Driving Licence Renewal (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-002","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Duplicate Driving Licence (lost/damaged replacement) (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-003","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"New Passport (Normal / One-Day / Online)","mode":"Online + Physical"},
+    {"service_id":"SVC-004","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"Passport Renewal (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-005","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"Lost / Damaged Passport & Request Letter","mode":"Physical"},
+    {"service_id":"SVC-006","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Residency & Character Certificates","mode":"Physical"},
+    {"service_id":"SVC-008","group_id":"Department of Motor Traffic","department_code":"DMT","name":"New Driving Licence (Learner's Permit & Driving Trial)","mode":"Physical"},
+    {"service_id":"SVC-009","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Adding Vehicle Classes to Driving Licence","mode":"Physical"},
+    {"service_id":"SVC-010","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Driving Licence Details Update (name/address/NIC update)","mode":"Physical"},
+    {"service_id":"SVC-011","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Vehicle Ownership Transfer (Normal / One-Day)","mode":"Physical"},
+    {"service_id":"SVC-012","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Duplicate CR Book (Certificate of Registration replacement)","mode":"Physical"},
+    {"service_id":"SVC-013","group_id":"Department of Motor Traffic","department_code":"DMT","name":"Leasing / Mortgage Deletion from Vehicle Registration","mode":"Physical"},
+    {"service_id":"SVC-014","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"Child Passport (Under 16)","mode":"Physical"},
+    {"service_id":"SVC-015","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"Passport Amendments (Name / Profession / NIC)","mode":"Physical"},
+    {"service_id":"SVC-016","group_id":"Department of Immigration and Emigration","department_code":"IMMIGRATION","name":"Emergency Certificates","mode":"Physical"},
+    {"service_id":"SVC-017","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Police Clearance GN Endorsement (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-018","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"NIC Endorsements (New / Lost / Amendment)","mode":"Physical"},
+    {"service_id":"SVC-019","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Business Name Registration & Renewal (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-020","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Vehicle Revenue Licence at Divisional Secretariat (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-021","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Income Certificates (Mahapola / Scholarships / Medical Aid)","mode":"Physical"},
+    {"service_id":"SVC-022","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Senior Citizen ID & Welfare Allowances","mode":"Physical"},
+    {"service_id":"SVC-023","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Aswesuma / Public Assistance & Disaster Relief","mode":"Physical"},
+    {"service_id":"SVC-024","group_id":"Divisional Secretariat and Grama Niladhari","department_code":"DS_GN","name":"Timber / Tree Felling Permits","mode":"Physical"},
+    {"service_id":"SVC-025","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Paththiru / Encumbrance Extract Check","mode":"Physical"},
+    {"service_id":"SVC-026","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Land Deed Registration & Stamp Duty Guidance","mode":"Physical"},
+    {"service_id":"SVC-027","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Birth, Marriage & Death (BMD) Certified Copies (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-028","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Birth Certificate Amendments","mode":"Physical"},
+    {"service_id":"SVC-029","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Late Birth / Death Registration","mode":"Physical"},
+    {"service_id":"SVC-030","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Marriage Registration Guidance","mode":"Physical"},
+    {"service_id":"SVC-031","group_id":"Registrar General and Land Registry","department_code":"RGD_LAND","name":"Title Document Check","mode":"Physical"},
+    {"service_id":"SVC-032","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Assessment Tax (Varipanam) & Ownership Mutation (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-033","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Street Line & Building Line Certificates","mode":"Physical"},
+    {"service_id":"SVC-034","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Building Plan Approval","mode":"Physical"},
+    {"service_id":"SVC-035","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Certificate of Conformity (COC)","mode":"Physical"},
+    {"service_id":"SVC-036","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Trade Licence (Online + Physical)","mode":"Online + Physical"},
+    {"service_id":"SVC-037","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Land Subdivision Approval","mode":"Physical"},
+    {"service_id":"SVC-038","group_id":"Municipal, Urban and Pradeshiya Sabha","department_code":"LOCAL_GOV","name":"Local Permit Inquiries","mode":"Physical"}
   ]
 }

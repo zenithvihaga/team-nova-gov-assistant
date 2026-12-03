@@ -41,7 +41,7 @@ def test_default_mock_configuration() -> None:
     assert settings.media_timeout_seconds == 30
     assert settings.max_retries == 1
     assert Settings.model_config["env_file"] is None
-    assert config.GEMINI_MODEL == "gemini-2.5-flash"
+    assert config.GEMINI_MODEL == "gemini-3.5-flash-lite"
 
 
 @pytest.mark.parametrize("provider", ["", "auto", "GEMINI", "unknown"])
