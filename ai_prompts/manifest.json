@@ -1,7 +1,7 @@
 {
   "manifest_version": "1.0.0",
   "project": "MAGA AI",
-  "model_target": "gemini-2.5-flash",
+  "model_target": "gemini-3.5-flash-lite",
   "google_search_grounding": false,
   "common": {
     "schema": "common/common_schema.json",
