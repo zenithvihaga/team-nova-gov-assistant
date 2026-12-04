@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import Literal, Protocol
 
 from app.config import SUPPORTED_REPLY_LANGUAGES
+from app.ai.prompt_loader import PromptArtifacts
 from app.utils.uploads import ValidatedImage
 
 
@@ -69,5 +70,7 @@ class ImageRequest:
 class MultimodalProvider(Protocol):
     """Future image-capable provider boundary for ready F04-F07 contracts."""
 
-    async def generate_image(self, request: ImageRequest) -> TextResult:
+    async def generate_image(
+        self, request: ImageRequest, artifacts: PromptArtifacts
+    ) -> TextResult:
         """Return an untrusted structured image result or controlled error."""

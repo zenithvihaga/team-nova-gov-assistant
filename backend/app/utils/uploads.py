@@ -6,19 +6,25 @@ avoids parser spooling. No function here promises physical memory zeroization.
 """
 
 from collections.abc import AsyncIterable
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from io import BytesIO
+import asyncio
+from threading import BoundedSemaphore, Event
 
 from fastapi import UploadFile
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.config import MAX_IMAGE_BYTES, MAX_IMAGE_PIXELS, SUPPORTED_IMAGE_MIME_TYPES
+from app.services.admission import AdmissionController
 
 _FORMAT_BY_MIME = {
     "image/jpeg": ("JPEG", b"\xff\xd8\xff"),
     "image/png": ("PNG", b"\x89PNG\r\n\x1a\n"),
     "image/webp": ("WEBP", b"RIFF"),
 }
+_IMAGE_WORKERS = BoundedSemaphore(2)
+_IMAGE_SUBMISSIONS = AdmissionController(2, 4, 30)
 
 
 class MediaValidationError(ValueError):
@@ -64,6 +70,32 @@ def _decode_image(content: bytes, mime_type: str) -> ValidatedImage:
         raise MediaValidationError("Invalid image content.") from None
 
 
+async def _run_image_worker(operation: Callable[[], ValidatedImage]) -> ValidatedImage:
+    """Keep CPU capacity until work ends and skip cancelled queued jobs."""
+    async with _IMAGE_SUBMISSIONS.slot():
+        cancelled = Event()
+
+        def run() -> ValidatedImage | None:
+            with _IMAGE_WORKERS:
+                if cancelled.is_set():
+                    return None
+                return operation()
+
+        worker = asyncio.create_task(asyncio.to_thread(run))
+        try:
+            result = await asyncio.shield(worker)
+        except asyncio.CancelledError:
+            cancelled.set()
+            try:
+                await asyncio.shield(worker)
+            except Exception:
+                pass
+            raise
+        if result is None:
+            raise MediaValidationError("Image processing unavailable.")
+        return result
+
+
 async def read_image_stream(
     chunks: AsyncIterable[bytes], mime_type: str, *, content_length: int | None = None
 ) -> ValidatedImage:
@@ -83,9 +115,39 @@ async def read_image_stream(
             buffer.extend(chunk)
         if not buffer:
             raise MediaValidationError("Invalid image content.")
-        return _decode_image(bytes(buffer), mime_type)
+        content = bytes(buffer)
+        return await _run_image_worker(lambda: _decode_image(content, mime_type))
     finally:
         buffer.clear()
+
+
+def _prepare_png(image: ValidatedImage) -> ValidatedImage:
+    """Apply EXIF orientation and encode pixels as metadata-free PNG."""
+    try:
+        with BytesIO(image.content) as source, Image.open(source) as decoded:
+            oriented = ImageOps.exif_transpose(decoded)
+            if oriented.mode == "P":
+                oriented = oriented.convert("RGBA")
+            elif oriented.mode not in {"1", "L", "LA", "RGB", "RGBA"}:
+                oriented = oriented.convert(
+                    "RGBA" if "A" in oriented.getbands() else "RGB"
+                )
+            oriented.info.clear()
+            with BytesIO() as output:
+                oriented.save(output, format="PNG")
+                content = output.getvalue()
+            if len(content) > MAX_IMAGE_BYTES:
+                raise MediaValidationError("Prepared image exceeds the allowed size.")
+            return ValidatedImage(content, "image/png", oriented.width, oriented.height)
+    except (OSError, ValueError, SyntaxError, EOFError, UnidentifiedImageError):
+        raise MediaValidationError("Image preparation failed.") from None
+
+
+async def prepare_image(image: ValidatedImage) -> ValidatedImage:
+    """Strip metadata and normalize orientation without lossy re-encoding."""
+    if type(image) is not ValidatedImage:
+        raise MediaValidationError("Invalid image content.")
+    return await _run_image_worker(lambda: _prepare_png(image))
 
 
 async def read_upload_image(upload: UploadFile) -> ValidatedImage:

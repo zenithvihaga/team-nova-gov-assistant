@@ -4,7 +4,7 @@ import asyncio
 from collections.abc import Mapping
 from typing import Any
 
-from app.ai.evaluation import EvaluationMetrics, evaluate_f02_cases
+from app.ai.evaluation import evaluate_f02_cases
 from app.ai.provider import TextRequest
 
 
